@@ -8,7 +8,7 @@ const ItemCard: React.FC<ItemProps> = ({ title, image, description }) => (
     onPress={() => console.log(`Pressed ${title}`)}
   >
     <View style={styles.card}>
-      <Image source={{ uri: image }} style={styles.image} resizeMode="cover" />
+      <Image source={{ uri: image }} style={styles.image} resizeMode="contain" />
       <View style={styles.textContent}>
         <Text style={styles.name}>{title}</Text>
         <Text style={styles.description} numberOfLines={4} ellipsizeMode="tail">
