@@ -1,36 +1,50 @@
 import { StyleSheet , FlatList  } from 'react-native';
+import axios from 'axios';
+
+import { useEffect, useState } from 'react';4
 
 import { Text, View } from '@/components/Themed';
 
 import ItemCard from '@/components/itemCard';
+import { ItemProps } from '@/types';
 
-const exampleData =   {
-    "id": 1,
-    "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
-    "price": 109.95,
-    "description": "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",
-    "category": "men's clothing",
-    "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
-    "rating": {
-      "rate": 3.9,
-      "count": 120
-    }
-};
 
 export default function TabOneScreen() {
+  const [data, setData] = useState<ItemProps[]>([]);
+  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+   const fetchData = async () => {
+    setLoading(true);
+    setError(false);
+    try {
+      const response = await axios.get('https://fakestoreapi.com/products');
+      setData(response.data);
+    } catch (error) {
+      console.error('Error fetching data:', error);
+      setError(true);
+      setData([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <ItemCard
-       id={exampleData.id}
-        title={exampleData.title}
-        price={exampleData.price}
-        description={exampleData.description}
-        category={exampleData.category}
-        image={exampleData.image}
-        rating={exampleData.rating}
+      <FlatList
+        data={data}
+        renderItem={({ item }) => <ItemCard {...item} />}
+        keyExtractor={(item) => item.id.toString()}
+        contentContainerStyle={styles.itemList}
+        ListEmptyComponent={
+          loading ? <Text>Loading...</Text> : error ? <Text>Error loading data</Text> : null
+        }
+        ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
+
       />
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
     </View>
   );
 }
@@ -39,14 +53,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
+    overflowX: 'hidden', 
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
+  itemList: {
+    paddingHorizontal: 16,
+
+  }
 });
