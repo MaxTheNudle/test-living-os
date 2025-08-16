@@ -1,8 +1,7 @@
-import { StyleSheet, FlatList, TouchableOpacity } from "react-native";
+import { StyleSheet, FlatList, TouchableOpacity, RefreshControl, ActivityIndicator } from "react-native";
 import axios from "axios";
 
 import { useEffect, useState } from "react";
-4;
 
 import { Text, View } from "@/components/Themed";
 
@@ -12,6 +11,7 @@ import { ItemProps } from "@/types";
 export default function TabOneScreen() {
   const [data, setData] = useState<ItemProps[]>([]);
   const [error, setError] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const fetchData = async () => {
@@ -23,12 +23,17 @@ export default function TabOneScreen() {
       );
       setData(response.data);
     } catch (error) {
-      console.error("Error fetching data:", error);
       setError(true);
       setData([]);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await fetchData();
+    setRefreshing(false);
   };
 
   const errorWhenLoading = () => (
@@ -60,16 +65,23 @@ export default function TabOneScreen() {
         ListEmptyComponent={
           loading ? (
             <View style={styles.emptyBox}>
-              <Text>Loading...</Text>
+            <ActivityIndicator size="large" color="#007AFF" />
             </View>
           ) : error ? (
-            errorWhenLoading
+            errorWhenLoading() 
           ) : (
-            emptyList
+            emptyList()
           )
         }
         ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+          />
+        }
       />
+      
     </View>
   );
 }
