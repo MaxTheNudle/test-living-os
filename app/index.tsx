@@ -78,6 +78,7 @@ export default function TabOneScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={handleRefresh}
+            colors={["#007AFF"]}
           />
         }
       />

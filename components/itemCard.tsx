@@ -2,18 +2,30 @@ import { ItemProps } from "@/types";
 import React from "react";
 import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
 
-const ItemCard: React.FC<ItemProps> = ({ title, image, description }) => (
+const ItemCard: React.FC<ItemProps> = ({
+  title,
+  image,
+  description,
+  price,
+}) => (
   <TouchableOpacity
     activeOpacity={0.7}
     onPress={() => console.log(`Pressed ${title}`)}
   >
     <View style={styles.card}>
-      <Image source={{ uri: image }} style={styles.image} resizeMode="contain" />
+      <Image
+        source={{ uri: image }}
+        style={styles.image}
+        resizeMode="contain"
+      />
       <View style={styles.textContent}>
-        <Text style={styles.name} numberOfLines={3} ellipsizeMode="tail">{title}</Text>
-        <Text style={styles.description} numberOfLines={4} ellipsizeMode="tail">
+        <Text style={styles.name} numberOfLines={3} ellipsizeMode="tail">
+          {title}
+        </Text>
+        <Text style={styles.description} numberOfLines={2} ellipsizeMode="tail">
           {description}
         </Text>
+        <Text style={styles.price}>Price {price}$</Text>
       </View>
     </View>
   </TouchableOpacity>
@@ -45,6 +57,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: "#eee",
   },
+
   textContent: {
     flex: 1,
     justifyContent: "center",
@@ -58,8 +71,15 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 14,
-    color: "#555",
+    color: "#666",
+    textAlign: "center",
+    maxWidth: "80%",
+    marginBottom: 8,
+  },
+  price: {
+    fontSize: 14,
     textIndent: "16px",
+    alignSelf: "flex-end",
   },
 });
 
