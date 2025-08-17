@@ -83,7 +83,6 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 14,
     fontWeight: "bold",
-    textIndent: "16px",
     alignSelf: "flex-end",
   },
 });

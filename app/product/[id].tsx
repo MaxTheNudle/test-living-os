@@ -52,7 +52,7 @@ export default function Product() {
         <RefreshControl
           refreshing={loading}
           onRefresh={fetchData}
-          colors={["#6200ee"]}
+          colors={["#007AFF"]}
         />
       }
     >

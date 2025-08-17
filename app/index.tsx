@@ -9,6 +9,7 @@ import {
   FlatList,
   RefreshControl,
   StyleSheet,
+  TextInput,
   TouchableOpacity,
 } from "react-native";
 import { useDispatch } from "react-redux";
@@ -18,11 +19,14 @@ import { ProductType } from "@/types";
 
 export default function TabOneScreen() {
   const [data, setData] = useState<ProductType[]>([]);
+  const [fetchProducts, setFetchProducts] = useState<ProductType[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
   const [error, setError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
+  const [isFocused, setIsFocused] = useState(false);
 
   const fetchData = async () => {
     setLoading(true);
@@ -30,6 +34,7 @@ export default function TabOneScreen() {
     try {
       const response = await axios.get("https://fakestoreapi.com/products");
       setData(response.data);
+      setFetchProducts(response.data);
     } catch (error) {
       setError(true);
       setData([]);
@@ -70,8 +75,28 @@ export default function TabOneScreen() {
   useEffect(() => {
     fetchData();
   }, []);
+
+  useEffect(() => {
+    if (searchQuery) {
+      const filteredData = fetchProducts.filter((item) =>
+        item.title.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+      setData(filteredData);
+    } else {
+      setData(fetchProducts);
+    }
+  }, [searchQuery]);
+
   return (
     <View style={styles.container}>
+      <TextInput
+        placeholder="Search product..."
+        value={searchQuery}
+        onChangeText={setSearchQuery}
+        style={[styles.searchInput, isFocused && styles.searchInpurFocused]}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
+      />
       <FlatList
         data={data}
         renderItem={({ item }) => (
@@ -109,9 +134,25 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     overflowX: "hidden",
+    paddingHorizontal: 16,
+  },
+  searchInput: {
+    width: "100%",
+    height: 40,
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    marginVertical: 10,
+    fontSize: 14,
+    color: "#585858ff",
+    backgroundColor: "#fff",
+  },
+  searchInpurFocused: {
+    borderColor: "#007AFF",
+    borderWidth: 1,
   },
   itemList: {
-    paddingHorizontal: 16,
     flexGrow: 1,
   },
   emptyBox: {
