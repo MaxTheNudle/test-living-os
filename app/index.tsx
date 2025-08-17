@@ -1,27 +1,34 @@
-import {  StyleSheet, FlatList, TouchableOpacity, RefreshControl, ActivityIndicator } from "react-native";
-import axios from "axios";
-
-
-import { useEffect, useState } from "react";
-
 import { Text, View } from "@/components/Themed";
+import { AppDispatch } from "@/store";
+import { setSelectedProduct } from "@/store/selectedProductSlice";
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { useRouter } from "expo-router";
+import {
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  StyleSheet,
+  TouchableOpacity,
+} from "react-native";
+import { useDispatch } from "react-redux";
 
 import ItemCard from "@/components/itemCard";
-import { ItemProps } from "@/types";
+import { ProductType } from "@/types";
 
 export default function TabOneScreen() {
-  const [data, setData] = useState<ItemProps[]>([]);
+  const [data, setData] = useState<ProductType[]>([]);
   const [error, setError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch<AppDispatch>();
+  const router = useRouter();
 
   const fetchData = async () => {
     setLoading(true);
     setError(false);
     try {
-      const response = await axios.get(
-        "https://fakestoreapi.com/products"
-      );
+      const response = await axios.get("https://fakestoreapi.com/products");
       setData(response.data);
     } catch (error) {
       setError(true);
@@ -52,6 +59,14 @@ export default function TabOneScreen() {
     </View>
   );
 
+  const handleSelectItem = (item: ProductType) => {
+    dispatch(setSelectedProduct(item));
+    router.push({
+      pathname: "/product/[id]",
+      params: { id: String(item.id) },
+    });
+  };
+
   useEffect(() => {
     fetchData();
   }, []);
@@ -59,17 +74,19 @@ export default function TabOneScreen() {
     <View style={styles.container}>
       <FlatList
         data={data}
-        renderItem={({ item }) => <ItemCard {...item} />}
+        renderItem={({ item }) => (
+          <ItemCard {...item} callback={handleSelectItem} />
+        )}
         keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.itemList}
-        style={{ width: "100%"}}
+        style={{ width: "100%" }}
         ListEmptyComponent={
           loading ? (
             <View style={styles.emptyBox}>
-            <ActivityIndicator size="large" color="#007AFF" />
+              <ActivityIndicator size="large" color="#007AFF" />
             </View>
           ) : error ? (
-            errorWhenLoading() 
+            errorWhenLoading()
           ) : (
             emptyList()
           )
@@ -84,7 +101,6 @@ export default function TabOneScreen() {
         }
       />
     </View>
-
   );
 }
 

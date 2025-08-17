@@ -1,5 +1,4 @@
-
-export type ItemProps = {
+export type ProductType = {
   id: number;
   title: string;
   price: number;
@@ -12,4 +11,3 @@ export interface Rating {
   rate: number;
   count: number;
 }
-

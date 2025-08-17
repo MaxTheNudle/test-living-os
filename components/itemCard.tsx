@@ -1,32 +1,38 @@
-import { ItemProps } from "@/types";
+import { ProductType } from "@/types";
 import React from "react";
 import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
 
-const ItemCard: React.FC<ItemProps> = ({
+type ItemCardProps = {
+  callback?: (item: ProductType) => void;
+} & ProductType;
+
+const ItemCard: React.FC<ItemCardProps> = ({
+  id,
   title,
   image,
   description,
   price,
+  category,
+  rating,
+  callback,
 }) => (
   <TouchableOpacity
     activeOpacity={0.7}
-    onPress={() => console.log(`Pressed ${title}`)}
+    onPress={() =>
+      callback?.({ id, title, image, description, price, category, rating })
+    }
+    style={styles.card}
   >
-    <View style={styles.card}>
-      <Image
-        source={{ uri: image }}
-        style={styles.image}
-        resizeMode="contain"
-      />
-      <View style={styles.textContent}>
-        <Text style={styles.name} numberOfLines={3} ellipsizeMode="tail">
-          {title}
-        </Text>
-        <Text style={styles.description} numberOfLines={2} ellipsizeMode="tail">
-          {'\t'}{description}
-        </Text>
-        <Text style={styles.price}>Price {price}$</Text>
-      </View>
+    <Image source={{ uri: image }} style={styles.image} resizeMode="contain" />
+    <View style={styles.textContent}>
+      <Text style={styles.name} numberOfLines={3} ellipsizeMode="tail">
+        {title}
+      </Text>
+      <Text style={styles.description} numberOfLines={2} ellipsizeMode="tail">
+        {"\t"}
+        {description}
+      </Text>
+      <Text style={styles.price}>Price {price}$</Text>
     </View>
   </TouchableOpacity>
 );
