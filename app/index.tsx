@@ -1,5 +1,6 @@
-import { StyleSheet, FlatList, TouchableOpacity, RefreshControl, ActivityIndicator } from "react-native";
+import {  StyleSheet, FlatList, TouchableOpacity, RefreshControl, ActivityIndicator } from "react-native";
 import axios from "axios";
+
 
 import { useEffect, useState } from "react";
 
@@ -82,8 +83,8 @@ export default function TabOneScreen() {
           />
         }
       />
-      
     </View>
+
   );
 }
 

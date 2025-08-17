@@ -23,7 +23,7 @@ const ItemCard: React.FC<ItemProps> = ({
           {title}
         </Text>
         <Text style={styles.description} numberOfLines={2} ellipsizeMode="tail">
-          {description}
+          {'\t'}{description}
         </Text>
         <Text style={styles.price}>Price {price}$</Text>
       </View>
@@ -67,17 +67,16 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
     marginBottom: 8,
-    textAlign: "center",
+    color: "#007AFF",
   },
   description: {
     fontSize: 14,
     color: "#666",
-    textAlign: "center",
-    maxWidth: "80%",
     marginBottom: 8,
   },
   price: {
     fontSize: 14,
+    fontWeight: "bold",
     textIndent: "16px",
     alignSelf: "flex-end",
   },

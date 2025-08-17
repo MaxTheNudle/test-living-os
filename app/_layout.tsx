@@ -4,13 +4,18 @@ import {
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import "react-native-reanimated";
 
 import { useColorScheme } from "@/components/useColorScheme";
+import { StatusBar } from 'expo-status-bar';
+import { Platform } from "react-native";
+
 
 export { ErrorBoundary } from "expo-router";
 
@@ -18,7 +23,7 @@ export const unstable_settings = {
   initialRouteName: "index",
 };
 
-SplashScreen.preventAutoHideAsync();  // Prevent the splash screen from auto-hiding before asset loading is complete.
+SplashScreen.preventAutoHideAsync(); // Prevent the splash screen from auto-hiding before asset loading is complete.
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -46,16 +51,24 @@ export default function RootLayout() {
 
 function RootLayoutNav() {
   const colorScheme = useColorScheme();
+  const [backgroundSafeArea, setBackgroundSafeArea] = useState("white");
+
+  useEffect(() => {
+    setBackgroundSafeArea(colorScheme === "dark" ? "black" : "white");
+  }, [colorScheme]);
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen
-          name="itemDescription"
-          options={{ presentation: "modal" }}
-        />
-      </Stack>
+      <SafeAreaView style={{ flex: 1, backgroundColor: backgroundSafeArea }}>
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen
+            name="itemDescription"
+            options={{ presentation: "modal" }}
+          />
+        </Stack>
+      <StatusBar style={Platform.OS === 'ios' ? 'light' : 'auto'} />
+      </SafeAreaView>
     </ThemeProvider>
   );
 }
