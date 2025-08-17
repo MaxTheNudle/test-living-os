@@ -93,7 +93,7 @@ export default function TabOneScreen() {
         placeholder="Search product..."
         value={searchQuery}
         onChangeText={setSearchQuery}
-        style={[styles.searchInput, isFocused && styles.searchInpurFocused]}
+        style={[styles.searchInput, isFocused && styles.searchInputFocused]}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
       />
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     color: "#585858ff",
     backgroundColor: "#fff",
   },
-  searchInpurFocused: {
+  searchInputFocused: {
     borderColor: "#007AFF",
     borderWidth: 1,
   },
